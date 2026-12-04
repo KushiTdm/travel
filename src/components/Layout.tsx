@@ -43,21 +43,20 @@ function Layout() {
     <div className="min-h-screen flex flex-col overflow-x-clip bg-surface-50 text-surface-800">
       <SiteHeader lang={currentLang} isHome={isHome} onLangChange={(l) => navigate(buildPath(l, location.pathname))} />
 
-      <main className={`mx-auto w-full max-w-6xl flex-1 px-4 pb-8 ${isHome ? 'pt-0' : 'pt-36'}`}>
+      <main className={`mx-auto w-full max-w-6xl flex-1 px-4 pb-8 ${isHome ? 'pt-0' : 'pt-24 md:pt-28'}`}>
         <Outlet />
       </main>
 
       <footer className="border-t border-surface-200 bg-white">
         <div className="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-surface-500 space-y-1">
           <p>{t('footer.tagline')}</p>
-          <p>{t('footer.demoNote')}</p>
           <p>
             {t('footer.siteBy')}{' '}
             <a
               href="https://neuraweb.fr"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent-600 hover:text-accent-700"
+              className="inline-block py-2 font-medium text-accent-700 underline hover:text-accent-800"
             >
               NeuraWeb
             </a>

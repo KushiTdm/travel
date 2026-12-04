@@ -18,10 +18,6 @@ function About() {
           ))}
         </ul>
       </section>
-      <section>
-        <h2 className="mb-2 text-xl font-semibold text-primary-800">{t('about.legalTitle')}</h2>
-        <p className="text-sm leading-relaxed text-surface-600">{t('about.legal')}</p>
-      </section>
     </div>
   );
 }

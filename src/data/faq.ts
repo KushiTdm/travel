@@ -26,7 +26,7 @@ const faq: Record<Language, FaqItem[]> = {
     },
     {
       q: 'Comment se passe la réservation ?',
-      a: 'Vous envoyez une demande sans engagement, un conseiller répond sous un jour ouvré avec un devis, puis un acompte confirme la réservation. Sur ce site de démonstration, rien n’est réellement envoyé ni payé.',
+      a: 'Vous envoyez une demande sans engagement, un conseiller répond sous un jour ouvré avec un devis, puis un acompte confirme la réservation.',
     },
     {
       q: 'Dois-je souscrire une assurance voyage ?',
@@ -52,7 +52,7 @@ const faq: Record<Language, FaqItem[]> = {
     },
     {
       q: 'How does booking work?',
-      a: 'You send a no-commitment request, an advisor replies within one business day with a quote, then a deposit confirms the booking. On this demo site, nothing is actually sent or paid.',
+      a: 'You send a no-commitment request, an advisor replies within one business day with a quote, then a deposit confirms the booking.',
     },
     {
       q: 'Do I need travel insurance?',

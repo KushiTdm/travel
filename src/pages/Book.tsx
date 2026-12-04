@@ -145,7 +145,6 @@ function Book() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-bold text-primary-800">{t('book.title', { tour: title })}</h1>
-      <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('book.demoNote')}</p>
 
       <ol className="mt-6 flex gap-2 text-xs font-medium">
         {steps.map((label, i) => (

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
-import { RotateCcw } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { languages, type Language } from '@/i18n';
 import { BRAND } from '@/config';
-import { resetDemo } from '@/store/useDemoStore';
 import { DARK_LUM, WHITE_LUM, contrastRatio, luminance, parseRgba } from '@/lib/contrast';
 import { heroLuminanceAt, loadHeroProfile } from '@/lib/heroLuminance';
 import { heroFlag } from '@/lib/heroFlags';
@@ -58,6 +57,16 @@ function SiteHeader({ lang, isHome, onLangChange }: Props) {
   // dark gradient behind the items so the white text keeps its contrast over any sky. It gains its glass on scroll.
   const [scrolled, setScrolled] = useState(() => window.scrollY > 40);
   const atTop = isHome && !scrolled;
+  // Phones get a compact bar (brand + menu button) and a full-width panel instead of a wrapping row of links.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setMenuOpen(false), [pathname, lang]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -108,18 +117,11 @@ function SiteHeader({ lang, isHome, onLangChange }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHome, lang]);
 
-  const light = atTop || tone === 'light';
+  const clear = atTop && !menuOpen;
+  const light = atTop || menuOpen || tone === 'light';
 
   return (
     <div className="fixed inset-x-0 top-0 z-50">
-      <div className="flex h-9 flex-wrap items-center justify-center gap-x-4 gap-y-1 overflow-hidden bg-primary-900 px-4 text-sm text-white">
-        <span className="truncate">{t('banner')}</span>
-        <button onClick={resetDemo} className="inline-flex shrink-0 items-center gap-1 rounded bg-white/15 px-2 py-0.5 font-medium hover:bg-white/25">
-          <RotateCcw className="h-3.5 w-3.5" />
-          {t('resetDemo')}
-        </button>
-      </div>
-
       <header
         ref={nav}
         data-tone={tone}
@@ -128,14 +130,26 @@ function SiteHeader({ lang, isHome, onLangChange }: Props) {
           // backdrop-filter over the animated hero is a known Chromium flicker trigger: fake the glass there
           overHero || heroFlag('noblur') ? '' : 'backdrop-blur-md'
         } ${
-          atTop ? '[text-shadow:0_1px_10px_rgba(0,0,0,0.5)]' : ''
-        } ${atTop ? 'border-transparent [background-clip:padding-box] bg-gradient-to-b from-black/55 via-black/25 to-transparent text-white' : light ? (overHero ? 'border-white/15 bg-[#120c2a]/30 text-white' : 'border-white/15 bg-[#120c2a]/40 text-white') : 'border-surface-200 bg-white/85 text-[#14302d]'}`}
+          clear ? '[text-shadow:0_1px_10px_rgba(0,0,0,0.5)]' : ''
+        } ${clear ? 'border-transparent [background-clip:padding-box] bg-gradient-to-b from-black/55 via-black/25 to-transparent text-white' : light ? (overHero ? 'border-white/15 bg-[#120c2a]/30 text-white' : 'border-white/15 bg-[#120c2a]/40 text-white') : 'border-surface-200 bg-white/85 text-[#14302d]'}`}
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <NavLink to={`/${lang}`} className="nav-in text-xl font-bold">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 md:flex-wrap md:py-3">
+          <NavLink to={`/${lang}`} className="nav-in text-lg font-bold md:text-xl">
             {BRAND}
           </NavLink>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? t('nav.close') : t('nav.menu')}
+            className="nav-in -mr-2 rounded-full p-2 md:hidden"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+
+          <div className="hidden flex-wrap items-center gap-x-6 gap-y-2 md:flex">
             <nav className="flex flex-wrap gap-x-5 gap-y-1">
               {navItems.map((item, i) => (
                 <NavLink
@@ -157,7 +171,7 @@ function SiteHeader({ lang, isHome, onLangChange }: Props) {
               to={`/${lang}/plan`}
               style={{ animationDelay: '0.85s' }}
               className={`nav-in rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                atTop
+                clear
                   ? 'border border-white/60 bg-white/10 text-white hover:bg-white/20'
                   : light
                     ? 'bg-white text-primary-800 hover:bg-surface-100'
@@ -179,6 +193,42 @@ function SiteHeader({ lang, isHome, onLangChange }: Props) {
             </div>
           </div>
         </div>
+
+        {/* Mobile panel: solid enough to read over any scene, no backdrop-filter over the hero canvas. */}
+        {menuOpen && (
+          <div id="mobile-menu" className="menu-in border-t border-white/10 bg-[#0d1f1c] px-4 pb-5 pt-2 text-white md:hidden">
+            <nav className="flex flex-col">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.key}
+                  to={`/${lang}${item.to ? '/' + item.to : ''}`}
+                  end={item.to === ''}
+                  className={({ isActive }) =>
+                    `border-b border-white/10 py-3 text-lg font-medium ${isActive ? 'text-white' : 'text-white/75'}`
+                  }
+                >
+                  {t(`nav.${item.key}`)}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <NavLink to={`/${lang}/plan`} className="flex-1 rounded-lg bg-white px-4 py-3 text-center font-medium text-primary-800">
+                {t('nav.plan')}
+              </NavLink>
+              <div className="flex gap-1 text-sm">
+                {languages.map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => onLangChange(l)}
+                    className={`rounded px-3 py-2 font-medium uppercase ${lang === l ? 'bg-white/20' : 'opacity-70'}`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
     </div>
   );

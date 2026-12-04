@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,16 +7,21 @@ import { useCurrentLang } from '@/lib/useCurrentLang';
 import { heroFlag } from '@/lib/heroFlags';
 import { setHeroScene } from '@/lib/heroLuminance';
 import { SCENE_ORDER, type SceneId } from '@/lib/heroScenes';
-import HeroScene from '@/components/HeroScene';
+import HeroScene, { TRAVEL } from '@/components/HeroScene';
 
 function Hero() {
   const { t } = useTranslation();
   const lang = useCurrentLang();
   const root = useRef<HTMLElement>(null);
-  const [scene, setScene] = useState<SceneId>('halong');
+  const [scene, setScene] = useState<SceneId>(SCENE_ORDER[0]);
   // The button only enables once every scene is on the GPU, so a switch can never show a loading state.
   const [scenesReady, setScenesReady] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The copy leaves with the outgoing scene and comes back as the mist clears on the new one.
+  const [copyScene, setCopyScene] = useState<SceneId>(scene);
+  const [copyLeaving, setCopyLeaving] = useState(false);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
   const nextScene = SCENE_ORDER[(SCENE_ORDER.indexOf(scene) + 1) % SCENE_ORDER.length];
   const nextLabel = t(`hero.next.${nextScene}`);
 
@@ -25,7 +30,14 @@ function Hero() {
     setScene(nextScene);
     setHeroScene(nextScene);
     setBusy(true);
-    window.setTimeout(() => setBusy(false), 750);
+    setCopyLeaving(true);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, reduced ? 0 : ms));
+    at(TRAVEL * 1000 * 0.5, () => {
+      setCopyScene(nextScene);
+      setCopyLeaving(false);
+    });
+    at(TRAVEL * 1000, () => setBusy(false));
   };
 
   useLayoutEffect(() => {
@@ -63,7 +75,7 @@ function Hero() {
       ref={root}
       data-hero
       aria-label={t(`hero.alt.${scene}`)}
-      className={`relative left-1/2 -ml-[50vw] h-[100svh] min-h-[600px] w-screen overflow-hidden bg-[#1c1840] ${
+      className={`relative left-1/2 -ml-[50vw] h-[100svh] min-h-[560px] w-screen overflow-hidden bg-[#1c1840] ${
         heroFlag('nocontain') ? '' : '[contain:layout_paint]'
       }`}
     >
@@ -91,7 +103,7 @@ function Hero() {
       <button
         type="button"
         onClick={switchScene}
-        disabled={!scenesReady}
+        disabled={!scenesReady || busy}
         aria-label={nextLabel}
         className="group absolute right-3 top-1/2 z-20 flex -translate-y-1/2 items-center gap-2 rounded-full bg-black/35 py-2 pl-4 pr-2 text-sm font-medium text-white transition hover:bg-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40 sm:right-6"
       >
@@ -99,15 +111,15 @@ function Hero() {
         <ChevronRight className="h-6 w-6 transition group-hover:translate-x-0.5" />
       </button>
 
-      <div data-copy-wrap className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end px-4 pb-16 sm:pb-20">
+      <div data-copy-wrap className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end px-4 pb-10 sm:pb-20">
         {/* One short line per country; keyed so the copy re-enters when the scene changes. */}
-        <div key={scene} className="hero-copy">
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-white/80">{t(`hero.scene.${scene}.eyebrow`)}</p>
-          <h1 className="mt-3 max-w-[26rem] text-4xl font-semibold leading-tight text-white drop-shadow-md sm:text-5xl">{t(`hero.scene.${scene}.title`)}</h1>
+        <div key={copyScene} className={copyLeaving ? 'hero-copy-out' : 'hero-copy'}>
+          <p className="text-sm font-medium uppercase tracking-[0.3em] text-white/80">{t(`hero.scene.${copyScene}.eyebrow`)}</p>
+          <h1 className="mt-3 max-w-[26rem] text-3xl font-semibold leading-tight text-white drop-shadow-md sm:text-5xl">{t(`hero.scene.${copyScene}.title`)}</h1>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to={`/${lang}/plan`} className="rounded-lg bg-white px-6 py-3 font-medium text-primary-800 hover:bg-surface-100">{t('home.ctaContact')}</Link>
-          <Link to={`/${lang}/tours`} className="rounded-lg border border-white/70 px-6 py-3 font-medium text-white hover:bg-white/10">{t('home.ctaTours')}</Link>
+          <Link to={`/${lang}/plan`} className="rounded-lg bg-white px-4 py-2.5 text-sm font-medium sm:px-6 sm:py-3 sm:text-base text-primary-800 hover:bg-surface-100">{t('home.ctaContact')}</Link>
+          <Link to={`/${lang}/tours`} className="rounded-lg border border-white/70 px-4 py-2.5 text-sm font-medium sm:px-6 sm:py-3 sm:text-base text-white hover:bg-white/10">{t('home.ctaTours')}</Link>
         </div>
       </div>
     </section>

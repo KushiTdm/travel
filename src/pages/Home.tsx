@@ -48,7 +48,7 @@ function Home() {
 
       <section className="mt-14">
         <h2 className="mb-4 text-2xl font-bold text-primary-800">{t('home.stylesTitle')}</h2>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
           {TRAVEL_STYLES.map((st) => (
             <Link
               key={st}

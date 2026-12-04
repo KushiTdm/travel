@@ -58,7 +58,32 @@ export const SCENES: Record<SceneId, HeroLayer[]> = {
   ],
 };
 
-export const SCENE_ORDER: SceneId[] = ['halong', 'cambodia', 'laos'];
+/**
+ * Where the view centres, as a share of the scene width, when the screen is narrower than the scene
+ * (phones in portrait only see a slice): between the boat (0.5) and each scene's landmark.
+ */
+export const SCENE_FOCUS: Record<SceneId, number> = { halong: 0.55, cambodia: 0.58, laos: 0.56 };
+
+/** Light of each scene, used by the air pass (sun glow, travel mist) and to grade the shared boat. */
+export interface SceneAir {
+  /** Sun position in the scene (shares), measured on the sky plates. */
+  sun: [number, number];
+  sunColor: [number, number, number];
+  /** Strength of the glow around the sun and along the horizon. */
+  sunAmount: number;
+  /** Colour of the morning mist the boat travels through between two scenes. */
+  fog: [number, number, number];
+  /** Multiplier on the boat so it sits in each scene's light (it was generated in the Ha Long light). */
+  boatTint: [number, number, number];
+}
+
+export const SCENE_AIR: Record<SceneId, SceneAir> = {
+  halong: { sun: [0.632, 0.374], sunColor: [1, 0.72, 0.42], sunAmount: 0.5, fog: [0.8, 0.66, 0.66], boatTint: [1, 1, 1] },
+  cambodia: { sun: [0.627, 0.335], sunColor: [1, 0.78, 0.6], sunAmount: 0.5, fog: [0.93, 0.78, 0.76], boatTint: [1.03, 0.97, 0.98] },
+  laos: { sun: [0.633, 0.341], sunColor: [1, 0.76, 0.45], sunAmount: 0.55, fog: [0.95, 0.8, 0.66], boatTint: [1.04, 0.98, 0.92] },
+};
+
+export const SCENE_ORDER: SceneId[] = ['laos', 'halong', 'cambodia'];
 
 export function sceneSources(id: SceneId): string[] {
   return SCENES[id].map((l) => l.src);

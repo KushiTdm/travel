@@ -1,13 +1,13 @@
 import { luminance } from '@/lib/contrast';
 
-import { BOAT, SCENES, loadImage, type SceneId } from '@/lib/heroScenes';
+import { BOAT, SCENES, SCENE_ORDER, loadImage, type SceneId } from '@/lib/heroScenes';
 
 const ROWS = 36;
 const COLS = 64;
 
 const profiles = new Map<SceneId, Float32Array>();
 const loading = new Map<SceneId, Promise<Float32Array>>();
-let current: SceneId = 'halong';
+let current: SceneId = SCENE_ORDER[0];
 
 /**
  * Average relative luminance of each horizontal band of the composited hero scene

@@ -252,3 +252,14 @@ Un bouton à droite du hero bascule entre deux décors ; la barque et la femme r
 - Calques : ciel (étendu vers le haut dans le fichier, soleil à mi-hauteur de la source), `p4` montagnes brumeuses (découpées dans l'image propre `la_clean.png` par la couleur : tout ce qui n'est pas ciel chaud, car le calque généré était recadré), `p3` colline au stupa doré (tuile détaillée), eau, et arbres de berge `kh/p1` partagés avec le Cambodge. Découpe : `scripts/cut-hero-layers-laos.py`.
 - Le bouton fait défiler les décors en boucle (`SCENE_ORDER` : Vietnam, Cambodge, Laos), avec le libellé du décor suivant.
 - Tuiles détaillées : `scripts/register-tiles.py` vérifie le calage de chaque tuile régénérée. Une tuile mal calée (échelle ≠ 1, corrélation faible) doit être régénérée, pas utilisée.
+
+### 10.2 Voyage entre les pays
+
+Le changement de décor (2,4 s, `TRAVEL` dans `HeroScene.tsx`) est un trajet, pas un fondu :
+
+- **Brume** : une passe plein écran (`FRAG_AIR`), dessinée entre le décor et la barque, fait monter puis se dissiper un voile de brume dérivante, plus dense sur l'eau, à la couleur de chaque pays. La barque reste nette devant.
+- **Apparition par plans** : le nouveau décor se condense à travers un masque de bruit commun à tous les calques, les plans lointains d'abord, les proches ensuite.
+- **Avancée** : l'ancien décor continue de venir vers la caméra (+6 m), le nouveau arrive d'un peu plus loin (−3 m) : la barque semble passer d'un fleuve à l'autre.
+- **Lumière** : la même passe ajoute en permanence un halo autour du soleil et le long de l'horizon (positions mesurées sur les ciels, `SCENE_AIR` dans `heroScenes.ts`). La barque est légèrement teintée par la lumière de chaque pays.
+- **Texte** : l'ancienne phrase part avec le décor, la nouvelle arrive quand la brume se lève ; le bouton est inactif pendant le trajet.
+- Diagnostic : `?hero=slow` ralentit le trajet six fois pour l'observer image par image.

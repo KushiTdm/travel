@@ -1,20 +1,19 @@
 {
-  "banner": "Site de démonstration — rien n’est réel : ni réservation, ni paiement, ni email envoyé",
-  "resetDemo": "Réinitialiser la démo",
   "nav": {
     "home": "Accueil",
     "tours": "Circuits",
     "about": "À propos",
     "faq": "FAQ",
     "contact": "Contact",
-    "admin": "Admin démo",
+    "admin": "Espace admin",
     "destinations": "Destinations",
-    "plan": "Préparer mon voyage"
+    "plan": "Préparer mon voyage",
+    "menu": "Menu",
+    "close": "Fermer le menu"
   },
   "footer": {
-    "siteBy": "Site de démonstration par",
-    "tagline": "Voyages en petit groupe au Vietnam, au Cambodge et au Laos.",
-    "demoNote": "Opérateur fictif à des fins de démonstration."
+    "siteBy": "Site développé par",
+    "tagline": "Voyages en petit groupe au Vietnam, au Cambodge et au Laos."
   },
   "countries": {
     "vietnam": "Vietnam",
@@ -61,7 +60,7 @@
   },
   "about": {
     "title": "À propos",
-    "p1": "Beyond the Mekong est un opérateur boutique fictif créé en démonstration par NeuraWeb. Il montre comment un petit tour-opérateur peut présenter ses voyages, recueillir des demandes qualifiées et les suivre.",
+    "p1": "Beyond the Mekong est un opérateur boutique spécialisé dans les voyages en petit groupe au Vietnam, au Cambodge et au Laos. Site développé par NeuraWeb.",
     "p2": "Les itinéraires de ce site s’appuient sur de vrais parcours le long du Mékong, de Hô Chi Minh-Ville à Luang Prabang. Les départs, les demandes et l’espace admin sont simulés.",
     "responsibleTitle": "Principes de voyage responsable",
     "responsible": [
@@ -70,8 +69,6 @@
       "Sanctuaires d’éléphants éthiques uniquement, sans monte",
       "Comportement respectueux dans les temples et les villages"
     ],
-    "legalTitle": "Mentions légales",
-    "legal": "Un vrai opérateur afficherait ici son identité légale, sa garantie financière et son assurance (par exemple l’immatriculation Atout France pour un opérateur établi en France). Sans objet pour cette démo.",
     "imageAlt": "Les mains d’un guide sur une rame, sur un canal du delta du Mékong"
   },
   "tours": {
@@ -131,7 +128,6 @@
   },
   "book": {
     "title": "Demande : {{tour}}",
-    "demoNote": "Démo : cette demande est enregistrée uniquement dans votre navigateur. Rien n’est envoyé.",
     "step": "Étape {{current}} sur {{total}}",
     "steps": [
       "Départ et voyageurs",
@@ -149,7 +145,7 @@
     "next": "Suivant",
     "back": "Retour",
     "submit": "Envoyer ma demande",
-    "consent": "J’accepte que mes données soient conservées dans ce navigateur pour la démo.",
+    "consent": "J’accepte que mes données soient utilisées pour traiter ma demande.",
     "summaryTour": "Circuit",
     "summaryDeparture": "Départ",
     "summaryTravellers": "Voyageurs",
@@ -167,14 +163,14 @@
     },
     "confirmTitle": "Demande enregistrée",
     "confirmText": "Votre référence est",
-    "confirmDemo": "Démo uniquement : rien n’a été réellement envoyé. Le lien WhatsApp ouvre un numéro fictif.",
+    "confirmDemo": "Votre demande a bien été enregistrée.",
     "whatsapp": "Continuer sur WhatsApp",
     "whatsappText": "Bonjour, la référence de ma demande est {{reference}}.",
     "backHome": "Retour à l’accueil"
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Parlez-nous de votre projet. Ce formulaire de démo est enregistré uniquement dans votre navigateur.",
+    "subtitle": "Parlez-nous de votre projet.",
     "submit": "Envoyer le message",
     "sentTitle": "Message enregistré",
     "sentText": "Référence",
@@ -184,12 +180,12 @@
     "title": "Questions fréquentes"
   },
   "admin": {
-    "title": "Admin démo",
-    "loginTitle": "Connexion démo",
+    "title": "Espace admin",
+    "loginTitle": "Connexion",
     "loginHint": "Identifiants préremplis. Aucune authentification réelle.",
     "password": "Mot de passe",
-    "enter": "Entrer en mode démo",
-    "invalid": "Identifiants de démo invalides.",
+    "enter": "Se connecter",
+    "invalid": "Identifiants invalides.",
     "logout": "Se déconnecter",
     "newCount": "Nouvelles demandes",
     "total": "Total",
@@ -257,9 +253,9 @@
       "laos": "Barque en bois sur le Mékong au lever du soleil, face à une colline couronnée d’un stupa doré à Luang Prabang"
     },
     "next": {
+      "halong": "Découvrir le Vietnam",
       "cambodia": "Découvrir le Cambodge",
-      "laos": "Découvrir le Laos",
-      "halong": "Retour au Vietnam"
+      "laos": "Retour au Laos"
     },
     "scene": {
       "halong": {

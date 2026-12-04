@@ -1,20 +1,19 @@
 {
-  "banner": "Demo site — nothing is real: no booking, no payment, no email sent",
-  "resetDemo": "Reset demo",
   "nav": {
     "home": "Home",
     "tours": "Tours",
     "about": "About",
     "faq": "FAQ",
     "contact": "Contact",
-    "admin": "Admin demo",
+    "admin": "Admin area",
     "destinations": "Destinations",
-    "plan": "Plan my journey"
+    "plan": "Plan my journey",
+    "menu": "Menu",
+    "close": "Close menu"
   },
   "footer": {
-    "siteBy": "Demo site by",
-    "tagline": "Small-group journeys through Vietnam, Cambodia and Laos.",
-    "demoNote": "Fictional operator for demonstration purposes."
+    "siteBy": "Website developed by",
+    "tagline": "Small-group journeys through Vietnam, Cambodia and Laos."
   },
   "countries": {
     "vietnam": "Vietnam",
@@ -61,7 +60,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "Beyond the Mekong is a fictional boutique operator created as a demonstration by NeuraWeb. It shows how a small tour operator can present its journeys, collect qualified enquiries and follow them up.",
+    "p1": "Beyond the Mekong is a boutique operator specialising in small-group journeys across Vietnam, Cambodia and Laos. Website developed by NeuraWeb.",
     "p2": "Itineraries on this site are based on real routes along the Mekong, from Ho Chi Minh City to Luang Prabang. Departures, enquiries and the admin area are simulated.",
     "responsibleTitle": "Responsible travel principles",
     "responsible": [
@@ -70,8 +69,6 @@
       "Ethical elephant sanctuaries only, no riding",
       "Respectful behaviour at temples and in villages"
     ],
-    "legalTitle": "Legal information",
-    "legal": "A real operator would display here its legal identity, financial guarantee and insurance details (for example the Atout France registration for France-based operators). Not applicable to this demo.",
     "imageAlt": "A boat guide's hands on an oar on a Mekong Delta canal"
   },
   "tours": {
@@ -131,7 +128,6 @@
   },
   "book": {
     "title": "Request: {{tour}}",
-    "demoNote": "Demo: this request is saved in your browser only. Nothing is sent.",
     "step": "Step {{current}} of {{total}}",
     "steps": [
       "Departure & travellers",
@@ -149,7 +145,7 @@
     "next": "Next",
     "back": "Back",
     "submit": "Send my request",
-    "consent": "I agree that my details are stored in this browser for the demo.",
+    "consent": "I agree that my details are used to process my request.",
     "summaryTour": "Tour",
     "summaryDeparture": "Departure",
     "summaryTravellers": "Travellers",
@@ -167,14 +163,14 @@
     },
     "confirmTitle": "Request recorded",
     "confirmText": "Your reference is",
-    "confirmDemo": "Demo only: nothing was really sent. The WhatsApp link opens a fictional number.",
+    "confirmDemo": "Your request has been recorded.",
     "whatsapp": "Continue on WhatsApp",
     "whatsappText": "Hello, my request reference is {{reference}}.",
     "backHome": "Back to home"
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Tell us about your project. This demo form is saved in your browser only.",
+    "subtitle": "Tell us about your project.",
     "submit": "Send message",
     "sentTitle": "Message recorded",
     "sentText": "Reference",
@@ -184,12 +180,12 @@
     "title": "Frequently asked questions"
   },
   "admin": {
-    "title": "Admin demo",
-    "loginTitle": "Demo login",
+    "title": "Admin area",
+    "loginTitle": "Sign in",
     "loginHint": "Credentials are prefilled. No real authentication.",
     "password": "Password",
-    "enter": "Enter demo mode",
-    "invalid": "Invalid demo credentials.",
+    "enter": "Sign in",
+    "invalid": "Invalid credentials.",
     "logout": "Log out",
     "newCount": "New inquiries",
     "total": "Total",
@@ -257,9 +253,9 @@
       "laos": "Wooden boat on the Mekong at sunrise facing a hill crowned by a golden stupa in Luang Prabang"
     },
     "next": {
+      "halong": "Discover Vietnam",
       "cambodia": "Discover Cambodia",
-      "laos": "Discover Laos",
-      "halong": "Back to Vietnam"
+      "laos": "Back to Laos"
     },
     "scene": {
       "halong": {

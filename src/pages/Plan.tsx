@@ -130,7 +130,6 @@ function Plan() {
     <div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold text-primary-800">{t('plan.title')}</h1>
       <p className="mt-2 text-surface-600">{t('plan.subtitle')}</p>
-      <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('book.demoNote')}</p>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 space-y-6 rounded-lg border border-surface-200 bg-white p-6">
         <fieldset>
