@@ -1,3 +1,4 @@
+import { booking } from '@/lib/tourRepository';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { Inquiry, InquiryData, InquirySource, InquiryStatus } from '@/types/inquiry';
@@ -105,6 +106,12 @@ export function resetDemo(): void {
 
 /** Rehydrates first so the reference counter never collides with another tab's write. */
 export async function submitInquiry(input: NewInquiry): Promise<Inquiry> {
+  // Contact et voyage sur mesure : visibles dans l'application de gestion (démo)
+  if (input.source !== 'booking') {
+    const d = input.data;
+    booking.lead({ kind: 'contact', name: d.name, email: d.email, phone: d.phone || undefined,
+      payload: { message: d.message || '', pays: d.country || '', destinations: (d.destinations || []).join(', '), periode: d.period || '', budget: d.budget || '' } }).catch(() => {});
+  }
   await useDemoStore.persist.rehydrate();
   return useDemoStore.getState().addInquiry(input);
 }

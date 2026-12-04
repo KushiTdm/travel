@@ -7,9 +7,8 @@ import { z } from 'zod';
 import { useTour } from '@/lib/useTours';
 import { useDepartures } from '@/lib/useDepartures';
 import { useCurrentLang } from '@/lib/useCurrentLang';
-import { submitInquiry } from '@/store/useDemoStore';
+import { booking } from '@/lib/tourRepository';
 import { WHATSAPP_NUMBER } from '@/config';
-import type { Inquiry } from '@/types/inquiry';
 import Field, { inputClass } from '@/components/Field';
 import StatusBadge from '@/components/StatusBadge';
 import { formatDate } from '@/lib/formatDate';
@@ -40,7 +39,8 @@ function Book() {
   const { tour } = useTour(slug);
   const { departures } = useDepartures(slug);
   const [step, setStep] = useState(0);
-  const [done, setDone] = useState<Inquiry | null>(null);
+  const [done, setDone] = useState<{ reference: string } | null>(null);
+  const [sendError, setSendError] = useState('');
 
   const schema = useMemo(
     () =>
@@ -100,21 +100,20 @@ function Book() {
   };
 
   const onSubmit = handleSubmit(async (v) => {
-    const inquiry = await submitInquiry({
-      source: 'booking',
-      tourSlug: tour.slug,
-      data: {
-        departureId: v.departureId,
-        adults: v.adults,
-        children: v.children,
-        name: v.name,
-        email: v.email,
-        phone: v.phone,
-        country: v.country,
-        message: v.message,
-      },
-    });
-    setDone(inquiry);
+    setSendError('');
+    try {
+      const r = await booking.bookTour({
+        departure: v.departureId, adults: v.adults, children: v.children,
+        name: v.name, email: v.email, phone: v.phone, country: v.country, message: v.message || undefined, locale: lang,
+      });
+      setDone(r);
+    } catch (ex) {
+      const code = (ex as { code?: string }).code;
+      setSendError(code === 'tour_full'
+        ? (lang === 'fr' ? 'Plus assez de places sur ce départ. Choisissez une autre date.' : 'Not enough seats left on this departure. Pick another date.')
+        : code === 'rate_limited' ? (lang === 'fr' ? 'Trop de demandes. Réessayez plus tard.' : 'Too many requests. Try again later.')
+        : (lang === 'fr' ? 'Envoi impossible. Réessayez.' : 'Could not send. Please try again.'));
+    }
   });
 
   if (done) {
@@ -264,6 +263,10 @@ function Book() {
             {step < 2 ? t('book.next') : t('book.submit')}
           </button>
         </div>
+        {sendError && <p role="alert" className="mt-4 text-sm text-red-700">{sendError}</p>}
+        <p className="mt-4 text-xs text-surface-500">
+          {lang === 'fr' ? 'Démonstration NeuraWeb : la demande arrive dans l’application de gestion. N’entrez pas de données réelles, tout est effacé sous 1 h.' : 'NeuraWeb demo: your request reaches the staff app. Do not enter real data; everything is erased within an hour.'}
+        </p>
       </form>
     </div>
   );

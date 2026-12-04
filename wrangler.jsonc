@@ -1,8 +1,26 @@
+// Admin /admin/ (rendez-vous) : généré par portfolio-backend/rdv-kit/deploy.py
 {
   "name": "beyond-the-mekong",
   "compatibility_date": "2026-10-19",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/admin",
+      "/admin/*"
+    ]
+  },
+  "main": "worker/rdv-admin.js",
+  "vars": {
+    "PORTFOLIO_API": "https://itrsqfuqzatqxhlorlzc.supabase.co/functions/v1/portfolio",
+    "PORTFOLIO_TENANT": "beyond-mekong",
+    "BRAND": {
+      "name": "Beyond the Mekong",
+      "mono": "BM",
+      "dark": "#213938",
+      "accent": "#7FC4B8",
+      "ivory": "#F6F8F7"
+    }
   }
 }

@@ -7,11 +7,16 @@ import Book from '@/pages/Book';
 import About from '@/pages/About';
 import Faq from '@/pages/Faq';
 import Contact from '@/pages/Contact';
-import Admin from '@/pages/Admin';
 import Destinations from '@/pages/Destinations';
 import Destination from '@/pages/Destination';
 import Plan from '@/pages/Plan';
 import { defaultLanguage } from '@/i18n';
+
+// L'espace de gestion est l'application /admin/ (servie par le Worker, hors du site).
+function StaffApp() {
+  window.location.replace('/admin/');
+  return null;
+}
 
 function App() {
   return (
@@ -19,7 +24,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to={`/${defaultLanguage}`} replace />} />
         <Route element={<Layout />}>
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/admin" element={<StaffApp />} />
           <Route path="/:lang" element={<Home />} />
           <Route path="/:lang/tours" element={<Tours />} />
           <Route path="/:lang/tours/:slug" element={<TourDetail />} />
@@ -30,7 +35,7 @@ function App() {
           <Route path="/:lang/about" element={<About />} />
           <Route path="/:lang/faq" element={<Faq />} />
           <Route path="/:lang/contact" element={<Contact />} />
-          <Route path="/:lang/admin" element={<Admin />} />
+          <Route path="/:lang/admin" element={<StaffApp />} />
         </Route>
         <Route path="*" element={<Navigate to={`/${defaultLanguage}`} replace />} />
       </Routes>
