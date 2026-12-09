@@ -22,8 +22,12 @@ function safeEqual(a, b) {
   return d === 0;
 }
 
-async function makeCookie(env, token, expiresAt, name = COOKIE, path = '/admin') {
-  const payload = b64urlText(JSON.stringify({ t: token, e: Date.parse(expiresAt) }));
+// Espace d'essai : copie temporaire de la démo (<tenant>--<8 car.>), créée depuis demo.neuraweb.fr
+const trialOf = (env, s) => (typeof s === 'string' && new RegExp(`^${env.PORTFOLIO_TENANT}--[a-z0-9]{8}$`).test(s) ? s : null);
+const tenantOf = (env, session) => trialOf(env, session?.s) || env.PORTFOLIO_TENANT;
+
+async function makeCookie(env, token, expiresAt, name = COOKIE, path = '/admin', tenant = null) {
+  const payload = b64urlText(JSON.stringify({ t: token, e: Date.parse(expiresAt), ...(tenant ? { s: tenant } : {}) }));
   const value = `${payload}.${await hmac(env.ADMIN_COOKIE_SECRET, `${name}|${payload}`)}`;
   const maxAge = Math.max(60, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000));
   return `${name}=${value}; Path=${path}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
@@ -92,18 +96,19 @@ export default {
       if (!sameOrigin(request, url)) return json({ error: 'forbidden' }, 403);
       let body;
       try { body = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
-      const r = await fetch(`${env.PORTFOLIO_API}/t/${env.PORTFOLIO_TENANT}/admin/login`, {
+      const trial = trialOf(env, body.instance);
+      const r = await fetch(`${env.PORTFOLIO_API}/t/${trial || env.PORTFOLIO_TENANT}/admin/login`, {
         method: 'POST', headers: apiHeaders(request, env), body: JSON.stringify({ code: String(body.code || '').slice(0, 20) }),
       });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) return json({ error: data.error || 'server' }, r.status);
-      return json({ ok: true, expires_at: data.expires_at }, 200, { 'Set-Cookie': await makeCookie(env, data.token, data.expires_at) });
+      if (!r.ok) return json({ error: data.error === 'tenant' ? 'expired' : data.error || 'server' }, r.status);
+      return json({ ok: true, expires_at: data.expires_at }, 200, { 'Set-Cookie': await makeCookie(env, data.token, data.expires_at, COOKIE, '/admin', trial) });
     }
     const session = await readSession(request, env);
     if (path === '/admin/logout' && request.method === 'POST') {
       if (!sameOrigin(request, url)) return json({ error: 'forbidden' }, 403);
       if (session) {
-        await fetch(`${env.PORTFOLIO_API}/t/${env.PORTFOLIO_TENANT}/admin/logout`, { method: 'POST', headers: apiHeaders(request, env, session.t) }).catch(() => {});
+        await fetch(`${env.PORTFOLIO_API}/t/${tenantOf(env, session)}/admin/logout`, { method: 'POST', headers: apiHeaders(request, env, session.t) }).catch(() => {});
       }
       return json({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
     }
@@ -116,10 +121,14 @@ export default {
       if (!/^[a-z0-9/-]{1,120}$/.test(sub)) return json({ error: 'not_found' }, 404);
       const init = { method: request.method, headers: apiHeaders(request, env, session.t) };
       if (!['GET', 'HEAD'].includes(request.method)) init.body = await request.text();
-      const r = await fetch(`${env.PORTFOLIO_API}/t/${env.PORTFOLIO_TENANT}/admin/${sub}${url.search}`, init);
-      const extra = r.status === 401 ? { 'Set-Cookie': clearCookie() } : {};
+      const r = await fetch(`${env.PORTFOLIO_API}/t/${tenantOf(env, session)}/admin/${sub}${url.search}`, init);
+      // 401, ou espace d'essai effacé (404 tenant) : session terminée
+      const extra = r.status === 401 || (r.status === 404 && session.s) ? { 'Set-Cookie': clearCookie() } : {};
       return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...SECURITY, ...extra } });
     }
+
+    // ----- Connexion à un espace d'essai : toujours la page de connexion (même avec une session en cours)
+    if (path === '/admin/essai') return loginPage(env.BRAND);
 
     // ----- Fichiers publics sans intérêt (service worker, manifeste, icônes)
     if (path === '/admin/sw.js' || path === '/admin/manifest.webmanifest' || path.startsWith('/admin/icons/')) {
@@ -183,11 +192,13 @@ en:["Private access","Staff only. Enter your access code.","Code","Sign in","Inv
 const L=(localStorage.getItem("me-admin-lang")||navigator.language||"fr").slice(0,2),x=T[L]||T.fr;document.documentElement.lang=T[L]?L:"fr";
 ["t","l","lc","b"].forEach((id,i)=>document.getElementById(id).textContent=x[i]);
 const c=document.getElementById("c"),e=document.getElementById("e"),b=document.getElementById("b");
-const q=new URLSearchParams(location.search).get("code");if(q)c.value=q;
+const P=new URLSearchParams(location.hash.slice(1)),Q=new URLSearchParams(location.search);
+const q=P.get("code")||Q.get("code"),inst=Q.get("i")||P.get("i");if(q)c.value=q;
+if(inst&&/^[a-z0-9-]{2,30}--[a-z0-9]{8}$/.test(inst)){document.getElementById("l").textContent=L==="en"?"Your 24-hour trial space. Enter the code you were given.":"Votre espace d'essai (24 h). Saisissez le code reçu."}
 c.addEventListener("input",()=>{const r=c.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);c.value=r.length>4?r.slice(0,4)+"-"+r.slice(4):r});
 document.getElementById("f").addEventListener("submit",async ev=>{ev.preventDefault();b.disabled=true;b.textContent=x[6];e.hidden=true;
-try{const r=await fetch("/admin/login",{method:"POST",headers:{"Content-Type":"application/json","X-Admin":"1"},body:JSON.stringify({code:c.value})});
-if(r.ok){location.replace("/admin/"+location.hash);return}const d=await r.json().catch(()=>({}));e.textContent=d.error==="rate_limited"?x[5]:x[4];}
+try{const r=await fetch("/admin/login",{method:"POST",headers:{"Content-Type":"application/json","X-Admin":"1"},body:JSON.stringify({code:c.value,instance:inst||undefined})});
+if(r.ok){location.replace("/admin/"+(/(^|&)(code|i)=/.test(location.hash.slice(1))?"":location.hash));return}const d=await r.json().catch(()=>({}));e.textContent=d.error==="rate_limited"?x[5]:d.error==="expired"?(L==="en"?"This trial space has expired.":"Cet espace d'essai a expiré."):x[4];}
 catch{e.textContent=x[4]}e.hidden=false;b.disabled=false;b.textContent=x[3]});
 </script></body></html>`;
   return new Response(html, {
