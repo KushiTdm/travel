@@ -130,7 +130,7 @@
     "title": "Request: {{tour}}",
     "step": "Step {{current}} of {{total}}",
     "steps": [
-      "Departure & travellers",
+      "Departure and travellers",
       "Your details",
       "Summary"
     ],
@@ -212,10 +212,10 @@
     }
   },
   "styles": {
-    "culture": "Culture & heritage",
+    "culture": "Culture and heritage",
     "nature": "Nature",
-    "river": "River & boats",
-    "food": "Food & markets",
+    "river": "River and boats",
+    "food": "Food and markets",
     "family": "Family",
     "slow": "Slow travel"
   },

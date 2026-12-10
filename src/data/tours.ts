@@ -128,7 +128,7 @@ const tours: Tour[] = [
         ],
       },
       en: {
-        title: 'Angkor & Siem Reap — 3 days',
+        title: 'Angkor and Siem Reap — 3 days',
         summary:
           'The Grand Circuit, sunrise over Angkor Wat, Angkor Thom, Ta Prohm and Tonle Sap lake, with a licensed guide.',
         inclusions: [
@@ -223,7 +223,7 @@ const tours: Tour[] = [
         exclusions: ['Vols internationaux', 'Visa', 'Assurance voyage', 'Déjeuners et dîners', 'Pourboires'],
       },
       en: {
-        title: 'Luang Prabang & the Mekong — 4 days',
+        title: 'Luang Prabang and the Mekong — 4 days',
         summary:
           'The UNESCO-listed town, the monks’ alms ceremony, the Pak Ou caves by boat, Kuang Si falls and an ethical elephant sanctuary.',
         inclusions: [
