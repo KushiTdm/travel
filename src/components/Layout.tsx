@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Outlet, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Outlet, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { languages, defaultLanguage, type Language } from '@/i18n';
 import { startCrossTabSync } from '@/store/useDemoStore';
@@ -60,6 +60,11 @@ function Layout() {
             >
               NeuraWeb
             </a>
+          </p>
+          <p>
+            <Link to={`/${currentLang}/admin`} className="inline-block py-2 text-xs text-surface-400 hover:text-surface-600">
+              {t('nav.admin')}
+            </Link>
           </p>
         </div>
       </footer>

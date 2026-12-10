@@ -16,7 +16,6 @@ const navItems = [
   { key: 'about', to: 'about' },
   { key: 'faq', to: 'faq' },
   { key: 'contact', to: 'contact' },
-  { key: 'admin', to: 'admin' },
 ] as const;
 
 type Tone = 'light' | 'dark'; // text colour: light text on dark backgrounds and vice versa
