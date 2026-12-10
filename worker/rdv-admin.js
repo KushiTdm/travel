@@ -185,7 +185,7 @@ button{min-height:50px;border:0;border-radius:999px;background:${h_(B.dark)};col
 <form id="f" autocomplete="off"><label for="c" id="lc">Code</label>
 <input id="c" maxlength="9" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX" required>
 <p class="err" id="e" hidden></p><button id="b" type="submit">Entrer</button></form>
-<p class="hint" id="h">Demo NeuraWeb · neuraweb.fr</p>
+<p class="hint" id="h">NeuraWeb · neuraweb.fr</p>
 </main><script nonce="${nonce}">
 const T={fr:["Accès privé","Réservé à l'équipe. Saisissez votre code d'accès.","Code","Entrer","Code invalide ou expiré.","Trop de tentatives. Patientez quelques minutes.","Vérification…"],
 en:["Private access","Staff only. Enter your access code.","Code","Sign in","Invalid or expired code.","Too many attempts. Please wait a few minutes.","Checking…"]};

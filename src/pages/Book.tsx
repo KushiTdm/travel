@@ -265,7 +265,7 @@ function Book() {
         </div>
         {sendError && <p role="alert" className="mt-4 text-sm text-red-700">{sendError}</p>}
         <p className="mt-4 text-xs text-surface-500">
-          {lang === 'fr' ? 'Démonstration NeuraWeb : la demande arrive dans l’application de gestion. N’entrez pas de données réelles, tout est effacé sous 1 h.' : 'NeuraWeb demo: your request reaches the staff app. Do not enter real data; everything is erased within an hour.'}
+          {lang === 'fr' ? 'Vos informations servent uniquement à traiter cette demande et sont effacées automatiquement sous 1 heure.' : 'Your details are used only to handle this request and are deleted automatically within 1 hour.'}
         </p>
       </form>
     </div>
